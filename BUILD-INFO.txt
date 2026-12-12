@@ -1,6 +1,6 @@
 AnPing (按平) v1.1.1
 Repository: https://github.com/Feli999ovo/anping
-Build UTC: 2026-12-12T20:16:59Z
+Build UTC: 2026-12-12 20:16:59 UTC
 Assembly version: 1.1.1.0
 File version: 1.1.1.0
 EXE file: AnPing.exe

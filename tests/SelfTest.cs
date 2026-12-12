@@ -1903,7 +1903,7 @@ public static class SelfTest
     }
 
     // =====================================================================
-    // Group E: v1.0.0 Official Release Hardening (Log Rotate / Mutex / PE)
+    // Group E: Host Hardening, Log Rotation, Single-Instance & Binary Metadata
     // =====================================================================
     private static void RunGroupE(string sandbox)
     {
@@ -2052,7 +2052,7 @@ public static class SelfTest
             && actA1 == actA2
             && actA1 != actB1);
 
-        // --- E3: Official v1.0.0 binary PE version metadata & native icon resource ---
+        // --- E3: Compiled binary PE version metadata & native icon resource ---
         string baseDir = AppDomain.CurrentDomain.BaseDirectory;
         string exeCandidate1 = Path.GetFullPath(Path.Combine(baseDir, "..", "AnPing.exe"));
         string exeCandidate2 = Path.GetFullPath(Path.Combine(baseDir, "AnPing.exe"));
