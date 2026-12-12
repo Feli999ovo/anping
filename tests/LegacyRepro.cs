@@ -122,7 +122,7 @@ static class LegacyRepro
 
         Console.WriteLine();
         Console.WriteLine("== P0-B 反向验证：只有「结构 + 内容校验」通过才授权 ==");
-        string sandbox = Path.Combine(tmp, "cid-legacy-" + Guid.NewGuid().ToString("N"));
+        string sandbox = Path.Combine(tmp, "ap-leg-" + Guid.NewGuid().ToString("N").Substring(0, 8));
         Directory.CreateDirectory(sandbox);
         try
         {

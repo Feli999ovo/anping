@@ -48,7 +48,7 @@ public static class SelfTest
         };
 
         Stopwatch sw = Stopwatch.StartNew();
-        string sandbox = Path.Combine(Path.GetTempPath(), "cid-v08-selftest-" + Guid.NewGuid().ToString("N"));
+        string sandbox = Path.Combine(Path.GetTempPath(), "ap-" + Guid.NewGuid().ToString("N").Substring(0, 8));
         Directory.CreateDirectory(sandbox);
 
         try
