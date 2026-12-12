@@ -1,0 +1,37 @@
+name: Bug 反馈（Bug Report）
+description: 反馈程序崩溃、界面异常、扫描卡顿或清理行为不符合预期
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！提交前请先脱敏路径中的个人用户名与隐私文件名。如涉及**安全漏洞或严重误删绕过**，请改用 [GitHub Security Advisories](https://github.com/Feli999ovo/anping/security/advisories/new) 私密报告。
+  - type: input
+    id: version
+    attributes:
+      label: 按平版本号
+      placeholder: 例如 v1.1.1
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Windows 版本与运行权限
+      placeholder: 例如 Windows 11 24H2 x64（普通权限 / 管理员权限）
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述与复现步骤
+      placeholder: 请简述你点了什么操作、出现了什么现象，以及预期应该发生什么
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 脱敏日志或截图（可选）
+      placeholder: 如有 data\bridge-diagnostics.log 中的相关报错行，请脱敏后粘贴
+    validations:
+      required: false

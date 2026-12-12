@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 私密报告安全漏洞（Security Advisory）
+    url: https://github.com/Feli999ovo/anping/security/advisories/new
+    about: 如发现提权、符号链接绕过或严重误删风险，请通过私密安全通道提交
+  - name: 查看全栈安全审计报告
+    url: https://github.com/Feli999ovo/anping/blob/main/docs/security-audit-report.md
+    about: 查阅四层架构 50 项安全审计与修复验证矩阵

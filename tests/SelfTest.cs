@@ -65,7 +65,7 @@ public static class SelfTest
             Console.WriteLine("=== Group D: Single-File Recycle Contract & AnPingBridge Full Pipeline ===");
             RunGroupD(sandbox);
 
-            Console.WriteLine("=== Group E: v1.0.0 Host Hardening, Log Rotation, Single-Instance & Binary Metadata ===");
+            Console.WriteLine("=== Group E: Host Hardening, Log Rotation, Single-Instance & Binary Metadata ===");
             RunGroupE(sandbox);
 
             Console.WriteLine("=== Group F: Full-Stack Security Audit Regression Suite (F1-F7) ===");

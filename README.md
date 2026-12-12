@@ -5,6 +5,7 @@
   <p><i>Evidence-first "Can I delete this?" Windows disk space analyzer &amp; cache cleaner</i></p>
   <p>
     <a href="https://github.com/Feli999ovo/anping/releases"><img src="https://img.shields.io/badge/版本-v1.1.1%20品牌统一版-2ea44f" alt="v1.1.1 品牌统一版" /></a>
+    <a href="https://github.com/Feli999ovo/anping/actions/workflows/ci.yml"><img src="https://github.com/Feli999ovo/anping/actions/workflows/ci.yml/badge.svg" alt="CI Build & Test" /></a>
     <a href="https://github.com/Feli999ovo/anping/releases"><img src="https://img.shields.io/badge/平台-Windows%2010%2F11%20x64-2ea44f?logo=windows" alt="Windows 10/11 x64" /></a>
     <a href="https://github.com/Feli999ovo/anping/releases"><img src="https://img.shields.io/badge/体积-516%20KB%20纯净绿色免安装-2ea44f" alt="516 KB 纯净绿色免安装" /></a>
     <a href="docs/security-audit-report.md"><img src="https://img.shields.io/badge/安全审计-4层50项全量加固-2ea44f" alt="4层50项全量加固审计报告" /></a>

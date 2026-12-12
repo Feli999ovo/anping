@@ -1,0 +1,41 @@
+name: 规则建议 / 误判上报（Rule & Classification）
+description: 反馈某个文件被误归类，或建议新增受控缓存规则 / 保留规则
+title: "[Rule] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        按平坚持**证据优先、宁可保守不误删**的原则。请将路径中的个人用户名脱敏为 `<User>` 后再提交。
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 反馈类型
+      options:
+        - 文件被错误归为「符合清理规则」（高优先）
+        - 应该受保护的数据库/配置文件建议加入 KEEP 规则
+        - 建议新增受控缓存目录/软件规则
+        - 人话解释文案优化
+    validations:
+      required: true
+  - type: input
+    id: rule_id
+    attributes:
+      label: 涉及的规则编号（如有）
+      placeholder: 例如 TMP-APPCACHE / TMP-CHATCACHE / KEEP-CHATDB
+    validations:
+      required: false
+  - type: textarea
+    id: path_example
+    attributes:
+      label: 脱敏路径示例与文件头/用途说明
+      placeholder: 例如 C:\Users\<User>\AppData\Local\...
+    validations:
+      required: true
+  - type: textarea
+    id: rationale
+    attributes:
+      label: 补充依据（为什么应保护或可识别为纯缓存）
+      placeholder: 说明软件名称、该目录的用途以及删除后的影响
+    validations:
+      required: true

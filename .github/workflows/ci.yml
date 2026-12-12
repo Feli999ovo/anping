@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: Build & Regression Suite (Windows x64)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Build AnPing.exe (verify WebView2 DLL SHA-256 + C# 5 -warnaserror)
+        shell: cmd
+        run: build.bat
+
+      - name: Verify PE hardening & assembly metadata
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $exe = Join-Path $PWD 'AnPing.exe'
+          if (-not (Test-Path $exe)) { throw 'AnPing.exe not found' }
+          $bytes = [System.IO.File]::ReadAllBytes($exe)
+          $peOff = [BitConverter]::ToInt32($bytes, 0x3C)
+          $machine = [BitConverter]::ToUInt16($bytes, $peOff + 4)
+          $magic = [BitConverter]::ToUInt16($bytes, $peOff + 24)
+          $dllChars = [BitConverter]::ToUInt16($bytes, $peOff + 24 + 70)
+          $vi = [System.Diagnostics.FileVersionInfo]::GetVersionInfo($exe)
+          $highEntropy = ($dllChars -band 0x20) -ne 0
+          $dynamicBase = ($dllChars -band 0x40) -ne 0
+          $nxCompat = ($dllChars -band 0x100) -ne 0
+          Write-Host "PE: Machine=0x$($machine.ToString('X4')) Magic=0x$($magic.ToString('X4')) DllChars=0x$($dllChars.ToString('X4')) Ver=$($vi.FileVersion) Product=$($vi.ProductName)"
+          if ($machine -ne 0x8664) { throw "Expected AMD64 (0x8664), got 0x$($machine.ToString('X4'))" }
+          if ($magic -ne 0x020B) { throw "Expected PE32+ (0x020B), got 0x$($magic.ToString('X4'))" }
+          if (-not ($highEntropy -and $dynamicBase -and $nxCompat)) { throw 'Missing HighEntropyVA / DynamicBase / NXCompat PE flags' }
+
+      - name: Run C# safety & security regression suite (312+ checks)
+        shell: cmd
+        run: tests\run-tests.bat
+
+      - name: Run headless Node.js UI, audio, waveform & ACL failure-path tests
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $headlessTests = Get-ChildItem 'tests\anping-*.cjs' |
+            Where-Object { $_.Name -ne 'anping-portable-data-test.cjs' } |
+            Sort-Object Name
+          foreach ($t in $headlessTests) {
+            Write-Host "=== Running $($t.Name) ==="
+            node $t.FullName
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+          Write-Host "=== Running anping-portable-data-test.cjs --failure-paths-only ==="
+          node tests\anping-portable-data-test.cjs --failure-paths-only
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
