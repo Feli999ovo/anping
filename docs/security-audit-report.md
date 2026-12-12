@@ -1,4 +1,4 @@
-# Full-Stack Security Audit & Remediation Report — 按平 (`can-i-delete`)
+# Full-Stack Security Audit & Remediation Report — 按平 (`AnPing`, formerly `can-i-delete`)
 
 - **Branch**: `security/full-stack-audit-hardening`
 - **Target Baseline**: `v1.0.0` (Windows x64 `.NET Framework 4.8` WinForms + WebView2 portable desktop utility)

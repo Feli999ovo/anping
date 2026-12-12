@@ -83,9 +83,10 @@ static class LegacyRepro
 
     static int Main()
     {
-        // 测试沙盒默认在系统临时目录；可用 CANIDELETE_TEST_ROOT 指向明确授权的测试盘
+        // 测试沙盒默认在系统临时目录；可用 ANPING_TEST_ROOT（兼容 CANIDELETE_TEST_ROOT）指向明确授权的测试盘
         // （例如 E 盘测试目录）。只在自建目录内创建/删除，不碰其他用户目录。
-        string tmp = Environment.GetEnvironmentVariable("CANIDELETE_TEST_ROOT");
+        string tmp = Environment.GetEnvironmentVariable("ANPING_TEST_ROOT");
+        if (String.IsNullOrEmpty(tmp)) tmp = Environment.GetEnvironmentVariable("CANIDELETE_TEST_ROOT");
         if (String.IsNullOrEmpty(tmp)) tmp = Path.GetTempPath();
         Console.WriteLine("test root = " + tmp);
         string user = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);

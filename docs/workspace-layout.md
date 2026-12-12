@@ -1,6 +1,6 @@
 # 仓库目录结构说明
 
-本仓库（`can-i-delete`）采用无外部构建器依赖的四模块源码组织方式，克隆仓库根目录（`repo root`）后即可直接编译与运行全套沙盒回归测试。
+本仓库（`anping`）采用无外部构建器依赖的四模块源码组织方式，克隆仓库根目录（`repo root`）后即可直接编译与运行全套沙盒回归测试。
 
 | 目录 / 文件 | 职责说明 |
 | --- | --- |
@@ -13,10 +13,10 @@
 | `docs/` | 仓库结构说明与实机界面截图（`docs/screenshots/01..04.png`） |
 | `tests/` | 隔离沙盒自动化回归套件（`run-tests.bat`、`LegacyRepro.cs`、`SelfTest.cs`、`AnPingExplanationTest.cs` 及 10 个前端与便携契约 `*.cjs` 测试） |
 | `tools/` | 端到端原生宿主与便携数据目录自检探针源码（如 `AnPingPortableDataProbe.cs`） |
-| `build.bat`、`can-i-delete.csproj` | 根目录一键编译脚本（直接调用系统内置 `.NET Framework 4.x csc.exe`）与 SDK 工程定义 |
+| `build.bat`、`AnPing.csproj` | 根目录一键编译脚本（直接调用系统内置 `.NET Framework 4.x csc.exe`）与 SDK 工程定义 |
 
 ## 本地构建与测试指引
 
-- **编译主程序**：在仓库根目录（`repo root`）执行 `cmd /c build.bat`，生成 `can-i-delete.exe`。
+- **编译主程序**：在仓库根目录（`repo root`）执行 `cmd /c build.bat`，生成 `AnPing.exe`。
 - **运行 C# 安全回归套件**：执行 `cmd /c tests\run-tests.bat`（全程在 `%TEMP%` 隔离沙盒内运行，不触碰真实用户文件）。
 - **运行前端与便携契约测试**：依次执行 `node tests\<test-name>.cjs`。

@@ -1895,8 +1895,8 @@ public static class SelfTest
             System.Reflection.Assembly selfAsm = typeof(Program).Assembly;
             object[] infoAttrs = selfAsm.GetCustomAttributes(typeof(System.Reflection.AssemblyInformationalVersionAttribute), false);
             string infoVer = infoAttrs.Length > 0 ? ((System.Reflection.AssemblyInformationalVersionAttribute)infoAttrs[0]).InformationalVersion : "";
-            Check("D34: Assembly version is 1.1.0.0 / v1.1.0",
-                selfAsm.GetName().Version.ToString() == "1.1.0.0" && infoVer == "v1.1.0");
+            Check("D34: Assembly version is 1.1.1.0 / v1.1.1",
+                selfAsm.GetName().Version.ToString() == "1.1.1.0" && infoVer == "v1.1.1");
 
             ChatStorageLocator.ClearMockChatRootsForTest();
         }
@@ -2054,24 +2054,24 @@ public static class SelfTest
 
         // --- E3: Official v1.0.0 binary PE version metadata & native icon resource ---
         string baseDir = AppDomain.CurrentDomain.BaseDirectory;
-        string exeCandidate1 = Path.GetFullPath(Path.Combine(baseDir, "..", "can-i-delete.exe"));
-        string exeCandidate2 = Path.GetFullPath(Path.Combine(baseDir, "can-i-delete.exe"));
+        string exeCandidate1 = Path.GetFullPath(Path.Combine(baseDir, "..", "AnPing.exe"));
+        string exeCandidate2 = Path.GetFullPath(Path.Combine(baseDir, "AnPing.exe"));
         string exePath = File.Exists(exeCandidate1) ? exeCandidate1 : exeCandidate2;
 
-        Check("E3a: Compiled can-i-delete.exe exists for PE inspection", File.Exists(exePath));
+        Check("E3a: Compiled AnPing.exe exists for PE inspection", File.Exists(exePath));
         if (File.Exists(exePath))
         {
             FileVersionInfo fvi = FileVersionInfo.GetVersionInfo(exePath);
-            Check("E3b: PE FileVersion == 1.1.0.0, ProductName == 按平, ProductVersion contains 1.1.0",
+            Check("E3b: PE FileVersion == 1.1.1.0, ProductName == 按平, ProductVersion contains 1.1.1",
                 fvi != null
-                && fvi.FileVersion == "1.1.0.0"
+                && fvi.FileVersion == "1.1.1.0"
                 && fvi.ProductName == "按平"
                 && fvi.ProductVersion != null
-                && fvi.ProductVersion.IndexOf("1.1.0", StringComparison.Ordinal) >= 0);
+                && fvi.ProductVersion.IndexOf("1.1.1", StringComparison.Ordinal) >= 0);
 
             using (Icon assocIcon = Icon.ExtractAssociatedIcon(exePath))
             {
-                Check("E3c: ExtractAssociatedIcon(can-i-delete.exe) is non-null with valid dimensions",
+                Check("E3c: ExtractAssociatedIcon(AnPing.exe) is non-null with valid dimensions",
                     assocIcon != null && assocIcon.Width > 0 && assocIcon.Height > 0);
             }
         }

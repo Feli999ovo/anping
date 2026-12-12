@@ -1,5 +1,5 @@
 @echo off
-rem Build can-i-delete.exe (modular 4-tier architecture, .NET Framework 4.x, C# 5).
+rem Build AnPing.exe (modular 4-tier architecture, .NET Framework 4.x, C# 5).
 rem Usage: run this file (double-click or from cmd). Must be run from the repo root.
 setlocal
 cd /d "%~dp0"
@@ -15,7 +15,7 @@ if errorlevel 1 (
   exit /b 1
 )
 
-set OUT=can-i-delete.exe
+set OUT=AnPing.exe
 set SRC_HOST=Host\AssemblyInfo.cs Host\Program.cs Host\AppDataPaths.cs Host\AnPingForm.cs Host\AnPingBridge.cs
 set SRC_ENGINE=Engine\ScanEngine.cs Engine\ScanSession.cs Engine\ListRow.cs Engine\DirectorySummary.cs Engine\DeleteEngine.cs Engine\DeleteLog.cs Engine\PermanentDelete.cs Engine\RecycleBin.cs Engine\RecycleBackend.cs Engine\FileDetailProbe.cs
 set SRC_RULES=Rules\ChatStorageLocator.cs Rules\CacheRuleRegistry.cs Rules\Rules.cs Rules\Safety.cs Rules\ContentEvidence.cs Rules\CleanSelection.cs Rules\ScanText.cs Rules\AnPingExplanation.cs

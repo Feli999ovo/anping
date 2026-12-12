@@ -102,7 +102,7 @@ public class AnPingForm : Form {
             if (!Program.IsTrustedLocalPath(baseDir) || !Directory.Exists(uiDir) || !Program.IsTrustedLocalPath(uiDir)
                 || !File.Exists(indexFile) || !Program.IsTrustedLocalPath(indexFile)) {
                 FatalClose("未找到有效的 UI 界面资源目录：\n" + uiDir
-                    + "\n\n请确保 ui 文件夹与 can-i-delete.exe 位于同一目录且不是符号链接。\n\n" + ZipExtractHint,
+                    + "\n\n请确保 ui 文件夹与 AnPing.exe 位于同一目录且不是符号链接。\n\n" + ZipExtractHint,
                     "按平 · 资源缺失", MessageBoxIcon.Error); return;
             }
             CoreWebView2 core = webView.CoreWebView2;

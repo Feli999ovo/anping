@@ -1,18 +1,19 @@
 <div align="center">
   <img src="assets/logo.png" alt="按平 Logo" width="64" height="64" />
-  <h1>按平 · 看得懂依据的 Windows 空间分析与缓存清理工具</h1>
+  <h1>按平 (AnPing) · 看得懂依据的 Windows 空间分析与缓存清理工具</h1>
   <p>说人话的空间透视 · 文件头魔数与独占锁防误删底座 · 微信 / QQ 聊天存储细拆保护 · 原生 Win32 极速精简内核</p>
+  <p><i>Evidence-first "Can I delete this?" Windows disk space analyzer &amp; cache cleaner</i></p>
   <p>
-    <a href="https://github.com/Feli999ovo/can-i-delete/releases"><img src="https://img.shields.io/badge/版本-v1.1.0%20极速精简版-2ea44f" alt="v1.1.0 极速精简版" /></a>
-    <a href="https://github.com/Feli999ovo/can-i-delete/releases"><img src="https://img.shields.io/badge/平台-Windows%2010%2F11%20x64-2ea44f?logo=windows" alt="Windows 10/11 x64" /></a>
-    <a href="https://github.com/Feli999ovo/can-i-delete/releases"><img src="https://img.shields.io/badge/体积-515%20KB%20纯净绿色免安装-2ea44f" alt="515 KB 纯净绿色免安装" /></a>
+    <a href="https://github.com/Feli999ovo/anping/releases"><img src="https://img.shields.io/badge/版本-v1.1.1%20品牌统一版-2ea44f" alt="v1.1.1 品牌统一版" /></a>
+    <a href="https://github.com/Feli999ovo/anping/releases"><img src="https://img.shields.io/badge/平台-Windows%2010%2F11%20x64-2ea44f?logo=windows" alt="Windows 10/11 x64" /></a>
+    <a href="https://github.com/Feli999ovo/anping/releases"><img src="https://img.shields.io/badge/体积-516%20KB%20纯净绿色免安装-2ea44f" alt="516 KB 纯净绿色免安装" /></a>
     <a href="docs/security-audit-report.md"><img src="https://img.shields.io/badge/安全审计-4层50项全量加固-2ea44f" alt="4层50项全量加固审计报告" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/开源协议-MIT%20License-2ea44f" alt="MIT License" /></a>
   </p>
   <h3>
-    <a href="https://github.com/Feli999ovo/can-i-delete/releases/latest">⬇ 下载最新 Windows 绿色便携版 v1.1.0 (ZIP)</a>
+    <a href="https://github.com/Feli999ovo/anping/releases/latest">⬇ 下载最新 Windows 绿色便携版 v1.1.1 (ZIP)</a>
   </h3>
-  <p><b>使用提醒：</b>下载后请先将 ZIP 完整解压到普通文件夹，再双击运行 <code>can-i-delete.exe</code>（切勿直接在压缩包预览窗口内双击）。</p>
+  <p><b>使用提醒：</b>下载后请先将 ZIP 完整解压到普通文件夹，再双击运行 <code>AnPing.exe</code>（切勿直接在压缩包预览窗口内双击）。</p>
 </div>
 
 ---
@@ -64,7 +65,7 @@
 - **群聊接收大文件单独透视**：`FileStorage\File`、`Video`、`MsgAttach` 与 `FileRecv` 接收原件绝不自动删除，可在「大文件 → 聊天接收文件」胶囊下按体积排序查看，确认无用可手动移入 Windows 系统回收站（强制校验 `TSF_DELETE_RECYCLE_IF_POSSIBLE` 闸门，回收站不可用或被策略禁用时绝不静默降级为永久删除）。
 
 ### 4. 原生 Win32 极速内核与 1.1 万行精简透明底座（`v1.1.0`）
-不捆绑后台常驻服务、不塞臃肿框架，全仓生产代码精简至 **`11,835` 行**，主程序 `can-i-delete.exe` 仅 **`469.5 KB`**：
+不捆绑后台常驻服务、不塞臃肿框架，全仓生产代码精简至 **`11,835` 行**，主程序 `AnPing.exe` 仅 **`469.5 KB`**：
 - **64 位位掩码规则引擎（`536 万次/秒`）**：256 槽位扩展名哈希表 + De Bruijn 位掩码遍历 + 线程本地父目录预判槽位（`DirEvalSlot`），10 万次规则判定仅需 **`18.6 ms`**（较传统逐条正则匹配提速 **1,077 倍**）；
 - **多核波次枚举与单句柄合并预读（`2.2 万文件/秒`）**：原生 Win32 `FindFirstFileExW`（`FIND_FIRST_EX_LARGE_FETCH`）大块并发目录枚举 + 工作窃取并行分析；单次最小只读独占打开（`ProbeLockAndPrefetch`）同步完成占用探测、`VolumeSerial + FileIndex` 强身份抓取与前 64 字节文件头预读；
 - **单句柄 POSIX 闭环删除与零反射 JSON 桥接**：在同一无重解析点独占句柄上完成最终路径、身份与流式魔数复核后，直接以 `FILE_DISPOSITION_POSIX_SEMANTICS` 摘除（5,000 个真实缓存文件安全核验删除仅 **`1.91 s`**，缓冲审计日志写入 1,000 对仅 **`18 ms`**）；前后端采用零反射 `FastJson` 与有界 Top-K 堆实时流式响应。
@@ -99,11 +100,11 @@
 ## 运行环境与纯净便携 `data\` 说明
 
 - **系统环境要求**：Windows 10 / Windows 11 x64，系统自带 **.NET Framework 4.8** 及 **Microsoft Edge WebView2 Runtime**（Windows 10 新版与 Windows 11 默认内置；若缺失启动时会弹出中文指引并安全退出）。
-- **便携解压结构**：请保持解压目录完整，不要单独拖出 `can-i-delete.exe` 运行：
+- **便携解压结构**：请保持解压目录完整，不要单独拖出 `AnPing.exe` 运行：
 
 ```text
-anping-v1.1.0-win-x64-portable/
-├─ can-i-delete.exe        # 主程序（内嵌多尺寸高清图标）
+anping-v1.1.1-win-x64-portable/
+├─ AnPing.exe              # 主程序（内嵌多尺寸高清图标）
 ├─ WebView2Loader.dll      # WebView2 原生加载器
 ├─ LICENSE                 # MIT 开源许可证
 ├─ README.md               # 产品使用说明
@@ -111,18 +112,18 @@ anping-v1.1.0-win-x64-portable/
 └─ ui/                     # 白瓷浮雕前端界面与合成提示音资源
 ```
 
-- **零注册表垃圾的便携 `data\` 隔离**：首次运行后，界面缓存、提示音开关偏好与删除审计日志（`data\delete-log.txt`，超过 5 MB 且无未决记录时自动轮转为单份 `.old.txt`）全部存放在 `can-i-delete.exe` 同级的 `data\` 文件夹内，不向系统 `AppData` 或注册表散落残留；删除整个程序文件夹即可彻底卸载。
+- **零注册表垃圾的便携 `data\` 隔离**：首次运行后，界面缓存、提示音开关偏好与删除审计日志（`data\delete-log.txt`，超过 5 MB 且无未决记录时自动轮转为单份 `.old.txt`）全部存放在 `AnPing.exe` 同级的 `data\` 文件夹内，不向系统 `AppData` 或注册表散落残留；删除整个程序文件夹即可彻底卸载。
 - **默认普通权限，按需管理员提权**：打开程序默认不弹 UAC 窗口；仅当检测到系统盘存在需要管理员权限读取的 `SoftwareDistribution\Download` 或 `Windows\Temp` 时，界面才会提供温和的按需提权重启入口。
 
 ---
 
 ## 首次运行 SmartScreen 提示与 SHA-256 校验指引
 
-由于「按平」为免费开源独立工具，当前发行版暂未购买商业代码签名证书（`Authenticode: NotSigned`）。首次在 Windows 10 / 11 上双击 `can-i-delete.exe` 时，可能会看到蓝色 **“Windows 已保护你的电脑（Microsoft Defender SmartScreen）”** 提示窗：
+由于「按平」为免费开源独立工具，当前发行版暂未购买商业代码签名证书（`Authenticode: NotSigned`）。首次在 Windows 10 / 11 上双击 `AnPing.exe` 时，可能会看到蓝色 **“Windows 已保护你的电脑（Microsoft Defender SmartScreen）”** 提示窗：
 
-1. **先核对官方 SHA-256 校验值**：在下载目录打开 PowerShell，运行以下命令并核对输出哈希与 [Releases 发布页](https://github.com/Feli999ovo/can-i-delete/releases/latest) 中的 `SHA256SUMS.txt` 完全一致：
+1. **先核对官方 SHA-256 校验值**：在下载目录打开 PowerShell，运行以下命令并核对输出哈希与 [Releases 发布页](https://github.com/Feli999ovo/anping/releases/latest) 中的 `SHA256SUMS.txt` 完全一致：
    ```powershell
-   Get-FileHash .\anping-v1.1.0-win-x64-portable.zip -Algorithm SHA256
+   Get-FileHash .\anping-v1.1.1-win-x64-portable.zip -Algorithm SHA256
    ```
 2. **确认校验一致后启动**：在蓝色提示窗点击 **「更多信息」** → 点击底部 **「仍要运行」**，后续在同一目录再次打开即不再弹窗。
 
@@ -131,7 +132,7 @@ anping-v1.1.0-win-x64-portable/
 ## 四模块源码架构
 
 ```text
-can-i-delete/
+anping/
 ├─ Host/      宿主窗体、原生多尺寸图标、便携单实例唤醒与 UAC 交接、零反射 FastJson 桥接与有界 Top-K 查询堆（Program / AnPingForm / AnPingBridge / AppDataPaths）
 ├─ Engine/    Win32 FIND_FIRST_EX_LARGE_FETCH 波次并发扫描、LeafRowTable 开放寻址目录汇总、单句柄 POSIX 闭环删除、WriterSession 高吞吐审计日志与占用探测
 ├─ Rules/     CacheRuleRegistry 十大规则单一真理源、64 位位掩码规则引擎、ChatStorageLocator 跨盘聊天寻址、流式/文件统一魔数证据校验与表驱动人话解释
@@ -140,7 +141,7 @@ can-i-delete/
 
 ## 从源码构建及 312+ 项自动化安全回归测试
 
-- **零外部构建器编译与供应链校验**：在源码根目录运行 `cmd /c build.bat`，脚本先对随附的 3 个微软 WebView2 DLL 执行 **SHA-256 完整性校验**，再直接调用 Windows 内置 `.NET Framework 4.x csc.exe`（严格遵循 C# 5 `-langversion:5 -warnaserror -platform:x64 -highentropyva+ -optimize+` 零警告、x64 高熵 ASLR / DEP 加固标准），毫秒级编译产出内嵌多尺寸原生图标的 `can-i-delete.exe`（`469.5 KB`，同时兼容 `can-i-delete.csproj`）。
+- **零外部构建器编译与供应链校验**：在源码根目录运行 `cmd /c build.bat`，脚本先对随附的 3 个微软 WebView2 DLL 执行 **SHA-256 完整性校验**，再直接调用 Windows 内置 `.NET Framework 4.x csc.exe`（严格遵循 C# 5 `-langversion:5 -warnaserror -platform:x64 -highentropyva+ -optimize+` 零警告、x64 高熵 ASLR / DEP 加固标准），毫秒级编译产出内嵌多尺寸原生图标的 `AnPing.exe`（`469.5 KB`，同时兼容 `AnPing.csproj`）。
 - **312+ 项隔离沙盒安全与功能回归测试**：
   1. 运行 `cmd /c tests\run-tests.bat`：依次执行 `LegacyRepro`（17 项历史防误删回归）、`SelfTest`（**Group A–F 共 295 项**，覆盖十大规则正反例、重解析点拦截、TOCTOU 句柄防掉包、微信数据库硬保护、单实例互斥、日志轮转以及 **Group F 36 项全栈安全与快速通道回归套件**）以及 `AnPingExplanationTest` 人话解释测试；
   2. 运行 `tests\anping-*.cjs` 全部 10 个前端状态机、CSP/XSS 逃逸防护、几何规范、提示音波形与原生 WebView2 便携数据目录（`.NET DirectorySecurity`）契约测试。

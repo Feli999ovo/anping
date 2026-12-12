@@ -3,10 +3,10 @@
 const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..');fs.mkdirSync(path.join(root,'.tmp'),{recursive:true});const out=fs.mkdtempSync(path.join(root,'.tmp','portable-data-')),failuresOnly=process.argv.includes('--failure-paths-only');
 const first=path.join(out,'program-a'),moved=path.join(out,'program-b'),blocked=path.join(out,'blocked'),denied=path.join(out,'denied'),cwd=path.join(out,'other-cwd'),forbidden=path.join(out,'forbidden-profile');
-const old=[path.join(process.env.LOCALAPPDATA,'can-i-delete'),path.join(process.env.LOCALAPPDATA,'CanIDelete')];
+const old=[path.join(process.env.LOCALAPPDATA,'anping'),path.join(process.env.LOCALAPPDATA,'AnPing'),path.join(process.env.LOCALAPPDATA,'can-i-delete'),path.join(process.env.LOCALAPPDATA,'CanIDelete')];
 const baseline=old.map(p=>fs.existsSync(p));const run=(exe,args,options={})=>cp.execFileSync(exe,args,{cwd,encoding:'utf8',timeout:35000,windowsHide:true,...options});
 fs.mkdirSync(cwd);fs.mkdirSync(first);
-function setup(dir){fs.mkdirSync(dir,{recursive:true});for(const f of ['can-i-delete.exe','WebView2Loader.dll','ui','lib'])fs.cpSync(path.join(root,f),path.join(dir,f),{recursive:true});}
+function setup(dir){fs.mkdirSync(dir,{recursive:true});for(const f of ['AnPing.exe','WebView2Loader.dll','ui','lib'])fs.cpSync(path.join(root,f),path.join(dir,f),{recursive:true});}
 function noFallback(){assert(!fs.existsSync(forbidden),'external profile folder was written');assert(!fs.existsSync(path.join(cwd,'data')),'cwd used for data');old.forEach((p,i)=>assert.equal(fs.existsSync(p),baseline[i],'old AppData recreated'));}
 const env={...process.env,WEBVIEW2_USER_DATA_FOLDER:forbidden,PORTABLE_FORBIDDEN_PROFILE:forbidden};
 try{
@@ -15,7 +15,7 @@ try{
  const csc64=path.join(sysRoot,'Microsoft.NET','Framework64','v4.0.30319','csc.exe');
  const csc32=path.join(sysRoot,'Microsoft.NET','Framework','v4.0.30319','csc.exe');
  const csc=fs.existsSync(csc64)?csc64:csc32;
- cp.execFileSync(csc,['-nologo','-codepage:65001','-target:exe','-out:'+path.join(first,'AnPingPortableDataProbe.exe'),...['System.Windows.Forms.dll','System.Drawing.dll','System.Web.Extensions.dll',path.join(root,'can-i-delete.exe'),path.join(root,'lib/Microsoft.Web.WebView2.Core.dll'),path.join(root,'lib/Microsoft.Web.WebView2.WinForms.dll')].map(r=>'-r:'+r),path.join(root,'tools/AnPingPortableDataProbe.cs')],{cwd:root,stdio:'inherit',timeout:20000});
+ cp.execFileSync(csc,['-nologo','-codepage:65001','-target:exe','-out:'+path.join(first,'AnPingPortableDataProbe.exe'),...['System.Windows.Forms.dll','System.Drawing.dll','System.Web.Extensions.dll',path.join(root,'AnPing.exe'),path.join(root,'lib/Microsoft.Web.WebView2.Core.dll'),path.join(root,'lib/Microsoft.Web.WebView2.WinForms.dll')].map(r=>'-r:'+r),path.join(root,'tools/AnPingPortableDataProbe.cs')],{cwd:root,stdio:'inherit',timeout:20000});
  if(!failuresOnly){
   console.log(run(path.join(first,'AnPingPortableDataProbe.exe'),['first'],{env}));noFallback();
   console.log(run(path.join(first,'AnPingPortableDataProbe.exe'),['reopen'],{env}));noFallback();

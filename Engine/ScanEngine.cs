@@ -454,7 +454,7 @@ public sealed class ScanEngine {
     public int Rounds { get { lock (gate) { return rounds; } } }
     private void Signal() { stateVersion++; Monitor.PulseAll(gate); }
     private List<ListRow> NewBuf() { return new List<ListRow>(Math.Max(64, budget.BatchSize)); }
-    public void Start() { (thread = new Thread(ProducerLoop) { IsBackground = true, Name = "can-i-delete-scan" }).Start(); }
+    public void Start() { (thread = new Thread(ProducerLoop) { IsBackground = true, Name = "anping-scan" }).Start(); }
     public void RequestCancel() { lock (gate) { cancel = true; Signal(); } }
     public void StopConsuming() { lock (gate) { consumerGone = cancel = true; Signal(); } }
     public bool WaitForExit(TimeSpan timeout) { Thread t = thread; return t == null || t.Join(timeout); }

@@ -1,13 +1,14 @@
-AnPing (can-i-delete) v1.1.0
-Repository: https://github.com/Feli999ovo/can-i-delete
-Build UTC: 2026-12-07T18:02:15Z
-Assembly version: 1.1.0.0
-File version: 1.1.0.0
+AnPing (按平) v1.1.1
+Repository: https://github.com/Feli999ovo/anping
+Build UTC: 2026-12-12T20:16:59Z
+Assembly version: 1.1.1.0
+File version: 1.1.1.0
+EXE file: AnPing.exe
 EXE bytes: 480768
-EXE SHA-256: 1b2024116fa1fe105c57c21d12e1c3878a72c912a0fd2157b3bd63eef7df6055
-ZIP file: anping-v1.1.0-win-x64-portable.zip
-ZIP bytes: 527265
-ZIP SHA-256: ed411fe9674737d10108d35e38ec70c8b3520dbcd98c0f11803d375b15d5cfea
+EXE SHA-256: 7183a08081d0fb3acf151dc922bf0f0f717e9ce5879f09e21a416b261a7ec59c
+ZIP file: anping-v1.1.1-win-x64-portable.zip
+ZIP bytes: 528076
+ZIP SHA-256: c1e25da3d3990cef6b58a6d238762c435cef9c14ec36268a30ab72d2dbebd681
 Target OS: Windows 10 / Windows 11 x64
 Runtime: .NET Framework 4.8+; Microsoft Edge WebView2 Runtime
 Compiler: .NET Framework 4.x csc.exe (-langversion:5 -warnaserror -platform:x64 -highentropyva+ -optimize+)

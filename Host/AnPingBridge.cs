@@ -80,7 +80,7 @@ public sealed class AnPingBridge : IDisposable {
         hostForm = form; webView = wv;
         ScanBudget budget = null;
         try {
-            string env = Program.IsCurrentProcessAdmin() ? null : Environment.GetEnvironmentVariable("CANIDELETE_SCAN_LIMITS");
+            string env = Program.IsCurrentProcessAdmin() ? null : (Environment.GetEnvironmentVariable("ANPING_SCAN_LIMITS") ?? Environment.GetEnvironmentVariable("CANIDELETE_SCAN_LIMITS"));
             budget = ScanSessionHost.BudgetFromEnvironment(env);
         } catch { budget = ScanSessionHost.BudgetFromEnvironment(null); }
         scanBudget = budget ?? ScanSessionHost.BudgetFromEnvironment(null);
